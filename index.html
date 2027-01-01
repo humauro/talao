@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Talão</title>
+<meta name="claude:search" content="App de despesas pessoais em português, com aspeto de app de iPhone. Regista despesas à mão ou lendo o código QR da fatura portuguesa e soma-as por categoria, mês e ano. Também: controlo de gastos, orçamento mensal, leitor de faturas, expense tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Despesas por categoria, mês e ano, com leitura do QR da fatura.">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Talão">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1 id="title"></h1>
+    <div class="pill">
+      <button id="prev" aria-label="Anterior"></button>
+      <button id="next" aria-label="Seguinte"></button>
+    </div>
+    <button class="round press" id="more" aria-label="Opções e cópia de segurança"></button>
+  </header>
+  <div id="tip"></div>
+  <main>
+    <div id="pager"><div id="track"></div></div>
+    <div id="year" hidden></div>
+  </main>
+</div>
+<div class="edge top"></div><div class="edge bot"></div>
+<nav aria-label="Principal">
+  <div class="tabs glass"><div id="thumb"></div>
+    <button id="tab-m"></button>
+    <button id="tab-y"></button>
+  </div>
+  <button class="fab glass press" id="add" aria-label="Adicionar despesa à mão"></button>
+  <button class="fab main press" id="scan" aria-label="Ler QR da fatura"></button>
+</nav>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+<div id="scrim" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden></section>
+<section id="scanner" role="dialog" aria-modal="true" aria-label="Leitor de faturas" hidden></section>
+<input id="photo" type="file" accept="image/*" hidden>
+<input id="restore" type="file" accept=".json,application/json" hidden>
+<script src="icons.js"></script>
+<script src="motion.js"></script>
+<script src="fatura.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
